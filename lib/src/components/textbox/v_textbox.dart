@@ -215,6 +215,9 @@ class VTextBox extends StatelessWidget {
             minWidth: resolvedHeight,
           );
     final hasError = resolvedErrorText != null && resolvedErrorText.isNotEmpty;
+    final labelBand = (label == null || label!.trim().isEmpty)
+        ? 0.0
+        : _floatingLabelBand(context);
     final textField = TextField(
       controller: controller,
       focusNode: focusNode,
@@ -296,8 +299,18 @@ class VTextBox extends StatelessWidget {
 
     if (resolvedHeight != null) {
       fieldContent = SizedBox(
+        width: double.infinity,
         height: resolvedHeight,
-        child: SizedBox.expand(child: fieldContent),
+        child: fieldContent,
+      );
+    }
+
+    if (labelBand > 0) {
+      // Reserve the half of the floating label that hangs above the outline,
+      // so it stays inside this widget instead of over the row above it.
+      fieldContent = Padding(
+        padding: EdgeInsets.only(top: labelBand),
+        child: fieldContent,
       );
     }
 
@@ -317,6 +330,32 @@ class VTextBox extends StatelessWidget {
         ),
       ],
     );
+  }
+
+  /// How much of the floating label sits above the field's own box.
+  ///
+  /// Material paints the floating label centred on the outline, and never
+  /// reserves the upper half of it: on a dense field the text is drawn over
+  /// whatever follows the field in the tree. This measures the half from the
+  /// label's actual style - the theme's floating label style, the text scale in
+  /// force - so the control can grow by exactly that much and keep the label
+  /// inside itself.
+  double _floatingLabelBand(BuildContext context) {
+    final theme = Theme.of(context);
+    final decorationTheme = theme.inputDecorationTheme;
+    final style =
+        decorationTheme.floatingLabelStyle ??
+        decorationTheme.labelStyle ??
+        theme.textTheme.bodySmall;
+    final painter = TextPainter(
+      text: TextSpan(text: label, style: style),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 1,
+    )..layout();
+    final band = painter.height / 2;
+    painter.dispose();
+    return band;
   }
 
   Widget _buildNewLineIcon() {

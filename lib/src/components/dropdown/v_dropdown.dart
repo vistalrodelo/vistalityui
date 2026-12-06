@@ -157,27 +157,25 @@ class _VDropdownState<T> extends State<VDropdown<T>> {
 
   @override
   Widget build(BuildContext context) {
-    final resolvedHeight =
-        widget.controlHeight ?? VControlSizes.fieldHeight;
-    return SizedBox(
-      height: resolvedHeight,
-      child: VTextBox(
-        controller: _controller,
-        label: widget.label,
-        hint: widget.hint,
-        errorText: widget.errorText,
-        showErrorText: widget.showErrorText,
-        enabled: widget.enabled,
-        readOnly: true,
-        filled: widget.filled,
-        radius: widget.radius,
-        radiusValue: widget.radiusValue,
-        contentPadding: widget.contentPadding ??
-            const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-        controlHeight: resolvedHeight,
-        suffixIcon: const Icon(Icons.arrow_drop_down),
-        onTap: () => _openMenu(context),
-      ),
+    // The field's own `controlHeight` is the floor; the wrapper must not clamp
+    // the height, or the floating label it draws above the outline is cut off.
+    return VTextBox(
+      controller: _controller,
+      label: widget.label,
+      hint: widget.hint,
+      errorText: widget.errorText,
+      showErrorText: widget.showErrorText,
+      enabled: widget.enabled,
+      readOnly: true,
+      filled: widget.filled,
+      radius: widget.radius,
+      radiusValue: widget.radiusValue,
+      contentPadding:
+          widget.contentPadding ??
+          const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+      controlHeight: widget.controlHeight ?? VControlSizes.fieldHeight,
+      suffixIcon: const Icon(Icons.arrow_drop_down),
+      onTap: () => _openMenu(context),
     );
   }
 }
