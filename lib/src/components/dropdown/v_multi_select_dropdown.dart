@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../foundation/v_control_sizes.dart';
 import '../../foundation/v_colors.dart';
 import '../../foundation/v_radius.dart';
@@ -201,7 +201,13 @@ class VMultiSelectDropdown<T> extends StatelessWidget {
     );
 
     if (selectedItems.isEmpty) {
-      field = SizedBox(height: resolvedHeight, child: field);
+      // `resolvedHeight` is a floor: the floating label is painted above the
+      // outline, and an exact height would cut that half off against whatever
+      // sits above the field.
+      field = ConstrainedBox(
+        constraints: BoxConstraints(minHeight: resolvedHeight),
+        child: field,
+      );
     }
 
     if (!showErrorText || !hasError) return field;

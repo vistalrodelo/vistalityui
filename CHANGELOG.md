@@ -1,3 +1,8 @@
+## 3.3.0
+
+* Import Material widgets from `package:material_ui` instead of the deprecated `package:flutter/material.dart`. Static analysis no longer reports a deprecated import in every library file.
+* Require Dart 3.13 and Flutter 3.47 or later, the first releases that support `material_ui`.
+
 ## 3.2.0
 
 * `VTextBox` can autofocus and show `prefixText` inside the field.

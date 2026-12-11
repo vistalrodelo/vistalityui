@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../foundation/v_radius.dart';
 
 /// Base card container with border and padding.

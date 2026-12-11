@@ -19,8 +19,11 @@ In your app’s `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  vistalityui: ^3.1.0
+  vistalityui: ^3.3.0
+  material_ui: ^1.9.0
 ```
+
+Vistality UI needs Flutter 3.47 or later. Flutter 3.47 deprecated `package:flutter/material.dart`, so the quick start below imports Material widgets from `package:material_ui`.
 
 Then run:
 
@@ -41,7 +44,7 @@ dependencies:
 ## Quick start
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vistalityui/vistalityui.dart';
 
 const kBrandSeed = Color(0xFFEF7A10);
