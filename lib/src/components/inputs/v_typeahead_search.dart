@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../textbox/v_textbox.dart';
 
 /// Search box with typeahead suggestions.

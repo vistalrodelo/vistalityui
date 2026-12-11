@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// GridView with configurable columns and spacing.
 class VGridView extends StatelessWidget {

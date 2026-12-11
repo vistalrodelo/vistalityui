@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Named width breakpoints used for responsive layouts.
 class VBreakpoints {

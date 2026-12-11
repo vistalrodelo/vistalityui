@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// ListView with consistent spacing between items.
 class VListView extends StatelessWidget {
